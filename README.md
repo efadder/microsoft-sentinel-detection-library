@@ -1,28 +1,47 @@
-# Microsoft Sentinel Detection Library
+# Detection Engineering Platform
 
-Microsoft Sentinel KQL for identity and cloud monitoring, with synthetic tests and investigation notes.
+**What does a quieter alert queue cost in missed cases?**
 
-**Purpose** · Give an analyst a small query, a reproducible expected result and a decision path. These are hunting queries for a workspace you administer. No analytics rules or response actions are deployed.
+![Sample outcomes](preview.svg)
 
-| ID | Source | Review question | Synthetic output |
-|---|---|---|---|
-| [ID-01](queries/signins.kql) | [SigninLogs](https://learn.microsoft.com/azure/azure-monitor/reference/tables/signinlogs) | Did a user and app pair accumulate repeated non-success results in a fixed 15-minute bin? | 1 row, 5 events |
-| [ID-02](queries/roles.kql) | [AuditLogs](https://learn.microsoft.com/azure/azure-monitor/reference/tables/auditlogs) | Which directory role operations succeeded? | 1 operation |
-| [AZ-01](queries/network.kql) | [AzureActivity](https://learn.microsoft.com/azure/azure-monitor/reference/tables/azureactivity) | Who changed a network security rule? | 1 write |
+Replay six labeled sign-in sequences against three thresholds. Count unique non-success events in fixed 15-minute windows per user and application. Inspect precision, recall and the specific examples behind every miss.
 
-## Reproduce before using live data
+## Try it offline
 
-1. In a KQL query editor, run one file from [fixtures](fixtures). The in-memory tables are synthetic and each file includes the matching query body. No workspace tables are required for the fixtures.
-2. Compare the output to the table above. Run `python verify.py` locally to detect drift between fixtures and query bodies. It does not execute KQL.
-3. Verify connector coverage, retention, time picker and ingestion delay. Run the matching live query in Logs using read-only permissions. An empty result alone cannot prove absence of activity.
+Download or clone this repository. From the repository root, run the following with Python 3.11+ using only the standard library. The sample is fictional. No credentials or cloud account are needed.
 
-## Analyst decisions
+```sh
+python run.py
+python -m unittest discover -v
+python run.py --benchmark
+```
 
-- **ID-01** · Review result codes and surrounding successes. Nonzero results include interruptions and user challenges. Check outages and repeated app prompts. Cross-bin bursts may be missed. Tune the threshold with historical data before alerting.
-- **ID-02** · Inspect the initiating user or app, role, member, PIM activation and approval ticket. Scheduled expirations and approved administrative work can be routine. This returns all successful role management events.
-- **AZ-01** · Compare the resource ID, caller and correlation ID with the change record. Confirm the resulting configuration separately. A successful write does not establish which field changed. Parent-level deployments may require other operations.
+Open `local/index.html` in a browser. Filter by outcome, search the evidence and expand a decision to see its owner and next action. 
 
-Record query revision, UTC window, analyst, evidence location and rationale. Keep real results private. Deduplicate overlapping windows by stable event IDs before converting hunts to scheduled detections.
+[Example input](examples/input.json) · [Machine-readable output](examples/result.json) · [Decision logic](engine.py) · [Edge cases](test_engine.py)
 
----
-[João Melo](https://github.com/efadder) · [Security portfolio](https://github.com/efadder/security-architecture-library/blob/main/PORTFOLIO.md)
+## What the sample shows
+
+| Subject | Decision | Evidence |
+|---|---|---|
+| Threshold 3 | REVIEW | 3 true alerts, 1 false alerts, 0 missed |
+| Threshold 5 | HOLD | 2 true alerts, 0 false alerts, 1 missed |
+| Threshold 7 | HOLD | 1 true alerts, 0 false alerts, 2 missed |
+
+**Change one assumption.** Inspect the case spanning minute 15. Move its three earlier events into the second window. Threshold five will now catch it without increasing noise in this fixture.
+
+## Review boundaries
+
+Labels express a fictional analyst's review intent. A non-success is not proof of compromise. Minutes start at a UTC quarter hour. Python deduplicates event IDs before counting. The linked KQL assumes deduplicated input and uses threshold five. Other KQL examples have synthetic fixtures only. This is an offline replay, not a live Sentinel deployment.
+
+Pass a local JSON file as the first argument to substitute a snapshot. Keep private inputs outside Git. Output files are overwritten in `local/` unless you specify `--out DIR`. The SHA-256 identifies input bytes, without authenticating their origin. Treat exported HTML and JSON as sensitive whenever the source is sensitive. Only consume fresh results from a completed run.
+
+`--require-clear` returns 1 if any decision needs review or a hold. Invalid input exits nonzero. A clear decision applies only to the named check. This repository ships no scheduled jobs.
+
+## Reproduction notes
+
+The submitted fixture produced 3 decisions. The local run passed 7 Python tests on Python 3.12.16. The benchmark measured median 0.0190 ms | p95 0.0329 ms across 51 warm evaluations of this small fixture on one shared Linux worker. Timing excludes I/O, rendering and setup. This is a reproducibility check, not a throughput or production claim.
+
+[Sign-in KQL](queries/signins.kql) · [Kusto fixture](fixtures/signins.kql) · [Directory and network queries](queries)
+
+[Earlier exercises and documentation](FOUNDATIONS.md) · [All ten projects](https://github.com/efadder/security-architecture-library/blob/main/PORTFOLIO.md)

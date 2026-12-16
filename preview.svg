@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="245" viewBox="0 0 1000 245" role="img" aria-label="Synthetic result distribution">
+<rect width="1000" height="245" rx="15" fill="#10273e"/>
+<text x="34" y="40" fill="#8bdccf" font-size="15" font-family="DejaVu Sans, sans-serif" font-weight="700">08    /    SECURITY ENGINEERING      •      JOÃO MELO</text>
+<text x="748" y="40" fill="#c6d3dc" font-size="15" font-family="DejaVu Sans, sans-serif" font-weight="600">SYNTHETIC RESULTS</text>
+<text x="34" y="96" fill="white" font-size="35" font-family="DejaVu Sans, sans-serif" font-weight="700">Detection Engineering Platform</text>
+<rect x="35.00" y="126" width="620.00" height="14" fill="#f79889"/>
+<text x="35" y="198" fill="#f79889" font-size="34" font-family="DejaVu Sans, sans-serif" font-weight="700">2</text>
+<text x="110" y="196" fill="#eef4fb" font-size="18" font-family="DejaVu Sans, sans-serif" font-weight="600">HOLD</text>
+<rect x="655.00" y="126" width="310.00" height="14" fill="#ffcb7f"/>
+<text x="347" y="198" fill="#ffcb7f" font-size="34" font-family="DejaVu Sans, sans-serif" font-weight="700">1</text>
+<text x="422" y="196" fill="#eef4fb" font-size="18" font-family="DejaVu Sans, sans-serif" font-weight="600">REVIEW</text>
+<text x="659" y="198" fill="#6ae0c7" font-size="34" font-family="DejaVu Sans, sans-serif" font-weight="700">0</text>
+<text x="734" y="196" fill="#eef4fb" font-size="18" font-family="DejaVu Sans, sans-serif" font-weight="600">CLEAR</text>
+</svg>

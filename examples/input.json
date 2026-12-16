@@ -1,0 +1,212 @@
+{
+  "thresholds": [
+    3,
+    5,
+    7
+  ],
+  "cases": [
+    {
+      "case": "repeat",
+      "expected": true,
+      "events": [
+        {
+          "id": "repeat0",
+          "minute": 1,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "repeat1",
+          "minute": 2,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "repeat2",
+          "minute": 3,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "repeat3",
+          "minute": 4,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "repeat4",
+          "minute": 5,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        }
+      ]
+    },
+    {
+      "case": "burst",
+      "expected": true,
+      "events": [
+        {
+          "id": "burst0",
+          "minute": 16,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "burst1",
+          "minute": 16,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "burst2",
+          "minute": 16,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "burst3",
+          "minute": 17,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "burst4",
+          "minute": 18,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "burst5",
+          "minute": 19,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "burst6",
+          "minute": 19,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "burst7",
+          "minute": 20,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        }
+      ]
+    },
+    {
+      "case": "boundary",
+      "expected": true,
+      "events": [
+        {
+          "id": "boundary0",
+          "minute": 12,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "boundary1",
+          "minute": 13,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "boundary2",
+          "minute": 14,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "boundary3",
+          "minute": 15,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "boundary4",
+          "minute": 16,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "boundary5",
+          "minute": 17,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        }
+      ]
+    },
+    {
+      "case": "challenge",
+      "expected": false,
+      "events": [
+        {
+          "id": "challenge0",
+          "minute": 1,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "challenge1",
+          "minute": 2,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "challenge2",
+          "minute": 3,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        },
+        {
+          "id": "challenge3",
+          "minute": 4,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        }
+      ]
+    },
+    {
+      "case": "routine",
+      "expected": false,
+      "events": [
+        {
+          "id": "routine0",
+          "minute": 1,
+          "UserId": "demo",
+          "AppDisplayName": "Portal",
+          "ResultType": "50076"
+        }
+      ]
+    },
+    {
+      "case": "quiet",
+      "expected": false,
+      "events": []
+    }
+  ]
+}
