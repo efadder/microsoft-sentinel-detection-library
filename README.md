@@ -25,4 +25,4 @@ Microsoft Sentinel KQL for identity and cloud monitoring, with synthetic tests a
 Record query revision, UTC window, analyst, evidence location and rationale. Keep real results private. Deduplicate overlapping windows by stable event IDs before converting hunts to scheduled detections.
 
 ---
-[João Melo](https://github.com/efadder) · [Security portfolio](https://github.com/efadder#projects)
+[João Melo](https://github.com/efadder) · [Security portfolio](https://github.com/efadder/security-architecture-library/blob/main/PORTFOLIO.md)
