@@ -1,0 +1,7 @@
+AzureActivity
+| where TimeGenerated >= ago(24h)
+| where ActivityStatusValue =~ "Success"
+| where OperationNameValue in~ ("Microsoft.Network/networkSecurityGroups/securityRules/write",
+    "Microsoft.Network/networkSecurityGroups/securityRules/delete")
+| project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, _ResourceId, CorrelationId
+| order by TimeGenerated desc

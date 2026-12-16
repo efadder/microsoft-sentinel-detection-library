@@ -1,0 +1,11 @@
+datatable(Category:string, Result:string, OperationName:string, InitiatedBy:dynamic, TargetResources:dynamic, CorrelationId:string)
+[
+ "RoleManagement", "success", "Role change", dynamic({"app":{"displayName":"Demo"}}), dynamic([{"displayName":"Reader"}]), "A",
+ "RoleManagement", "failure", "Role change", dynamic({}), dynamic([]), "B"
+]
+| extend TimeGenerated=ago(10m)
+| where TimeGenerated >= ago(24h)
+| where Category =~ "RoleManagement" and Result =~ "success"
+| extend Actor=coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName), "unknown")
+| project TimeGenerated, OperationName, Actor, TargetResources, CorrelationId
+| order by TimeGenerated desc

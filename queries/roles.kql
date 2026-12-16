@@ -1,0 +1,6 @@
+AuditLogs
+| where TimeGenerated >= ago(24h)
+| where Category =~ "RoleManagement" and Result =~ "success"
+| extend Actor=coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName), "unknown")
+| project TimeGenerated, OperationName, Actor, TargetResources, CorrelationId
+| order by TimeGenerated desc

@@ -1,0 +1,9 @@
+range EventNumber from 1 to 6 step 1
+| extend TimeGenerated=ago(5m), UserId="demo", AppDisplayName="Portal",
+    IPAddress="192.0.2.8", ResultType=iff(EventNumber <= 5, "50076", "0")
+| where TimeGenerated >= ago(24h)
+| where isnotempty(UserId) and isnotempty(ResultType) and ResultType != "0"
+| summarize Events=count(), Codes=make_set(ResultType, 10), IPs=make_set(IPAddress, 10)
+    by UserId, AppDisplayName, Window=bin(TimeGenerated, 15m)
+| where Events >= 5
+| order by Events desc

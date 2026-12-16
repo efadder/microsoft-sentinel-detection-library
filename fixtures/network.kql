@@ -1,0 +1,12 @@
+datatable(OperationNameValue:string, ActivityStatusValue:string, CorrelationId:string)
+[
+ "Microsoft.Network/networkSecurityGroups/securityRules/write", "Success", "C",
+ "Microsoft.Network/networkSecurityGroups/securityRules/delete", "Failed", "D"
+]
+| extend TimeGenerated=ago(30m), Caller="demo", CallerIpAddress="192.0.2.1", _ResourceId="sample-rule"
+| where TimeGenerated >= ago(24h)
+| where ActivityStatusValue =~ "Success"
+| where OperationNameValue in~ ("Microsoft.Network/networkSecurityGroups/securityRules/write",
+    "Microsoft.Network/networkSecurityGroups/securityRules/delete")
+| project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, _ResourceId, CorrelationId
+| order by TimeGenerated desc
