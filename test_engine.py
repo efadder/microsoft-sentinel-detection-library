@@ -25,3 +25,25 @@ class Decisions(unittest.TestCase):
         d = example()
         d["thresholds"] = [100]
         self.assertIsNone(evaluate(d)[0]["metrics"]["precision"])
+
+    def test_sliding_window_recovers_boundary_case(self):
+        rows = evaluate(example() | {"window": "sliding"})
+        self.assertEqual(rows[1]["status"], "clear")
+        self.assertEqual(rows[1]["metrics"]["recall"], 1)
+        self.assertEqual(rows[1]["metrics"]["false_positives"], [])
+
+    def test_exactly_fifteen_minutes_apart(self):
+        from engine import peak
+        event = example()["cases"][0]["events"][0]
+        self.assertEqual(peak([event | {"id": "late", "minute": 16}, event], "sliding"), 1)
+        self.assertEqual(peak([event | {"id": "late", "minute": 15}, event], "sliding"), 2)
+
+    def test_partition_and_duplicate(self):
+        from engine import peak
+        event = example()["cases"][0]["events"][0]
+        rows = [event, event, event | {"id": "other", "AppDisplayName": "Other"}]
+        self.assertEqual(peak(rows, "sliding"), 1)
+
+    def test_unknown_window(self):
+        with self.assertRaises(ValueError):
+            evaluate(example() | {"window": "other"})
