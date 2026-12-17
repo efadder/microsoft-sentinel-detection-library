@@ -27,7 +27,7 @@ def render(report):
             <div><h3>Evidence</h3>{evidence}<dl>{metrics}</dl>
             <h3>Next decision</h3>{action}</div></details>""")
     return PAGE.replace("Detection Engineering Platform", escape(report["project"])).replace(
-        "@HASH@", report["input_sha256"]).replace("@CARDS@", cards).replace("@ROWS@", "\n".join(entries))
+        "@HASH@", escape(report["input_sha256"])).replace("@CARDS@", cards).replace("@ROWS@", "\n".join(entries))
 
 
 PAGE = """<!doctype html>
@@ -49,6 +49,13 @@ h3,dt{font-size:12px;color:#3b586b;text-transform:uppercase;letter-spacing:.08em
 dl{display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:5px}dd{font-family:monospace;margin:0}
 footer{overflow-wrap:anywhere;font-size:13px;margin-top:30px;color:#4c6578}
 @media(max-width:650px){summary small{display:block;float:none}summary strong{display:block}}
+section{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #d1dce3}
+thead{background:#105854;color:white}tbody th{font-weight:550}
+li{margin-bottom:12px}section small{color:#4c6578}h2{margin:24px 0 8px}
+@media(max-width:550px){table{table-layout:fixed;font-size:14px}th,td{padding:8px}
+thead th:first-child{width:42%}dl{display:block}dd{overflow-wrap:anywhere}}
+@media print{nav,output{display:none}tr,li,details{break-inside:avoid}}
 </style>
 <header><small>JOÃO MELO &nbsp; / &nbsp; SECURITY ENGINEERING</small><h1>Detection Engineering Platform</h1>
 Offline report · Select a row to inspect evidence and next steps.</header>

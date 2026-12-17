@@ -47,3 +47,14 @@ class Decisions(unittest.TestCase):
     def test_unknown_window(self):
         with self.assertRaises(ValueError):
             evaluate(example() | {"window": "other"})
+
+    def test_same_threshold_counted_only_once(self):
+        for values in ([], [5, 5]):
+            with self.assertRaises(ValueError):
+                evaluate(example() | {"thresholds": values})
+
+    def test_no_empty_event_id(self):
+        d = example()
+        d["cases"][0]["events"][0]["id"] = ""
+        with self.assertRaises(ValueError):
+            evaluate(d)

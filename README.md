@@ -6,6 +6,42 @@
 
 Replay six labeled sign-in sequences against three thresholds. Count unique non-success events in fixed or sliding 15-minute windows per user and application. Inspect precision, recall and the specific examples behind every miss.
 
+[Guia em português](GUIA.md) · [Before](examples/input.json) · [Retest](examples/retest.json) · [Measurement code](impact.py)
+
+## Impact and retest
+
+The same six cases are replayed with sliding windows. The event cluster straddling a quarter hour is now detected. The other thresholds still have tradeoffs.
+
+| Measure | Before | Retest |
+|---|---|---|
+| Missed cases at threshold 5 | 1 | 0 |
+| False alerts at threshold 5 | 0 | 0 |
+| Recall at threshold 5 | 66.7% | 100.0% |
+
+**Decision rule.** Compare the same labeled cases at threshold five. Check misses and false alerts together before selecting a window.
+
+Run the following from the repository root with Python 3.11 or later. The core demo uses the standard library and synthetic inputs. No sign-in or package installation is needed.
+
+```sh
+python run.py --check
+python retest.py
+python -m unittest discover -v
+```
+
+Open `local/retest/index.html` to inspect the differences, owners and next actions. The accompanying `comparison.json` contains both input hashes, the measures, the changed records and the complete second evaluation. Hold and review outcomes can be expected in a successful test.
+
+### Repeat with your own scenario
+
+Keep `cases` identical across the two runs. Use stable event IDs, integer minutes, string result codes and a boolean label per case. Include both label classes and threshold 5. The comparison focuses on that threshold. The report still lists every threshold.
+
+Copy both samples to a private working directory. Retain the same identifiers and scope, change one assumption and run the command below from this repository. The paths are examples for files in the ignored `local/` directory.
+
+```sh
+python retest.py --before local/before.json --after local/after.json --out local/review
+```
+
+Use the same labeled inputs for both windows. Rows match by exact decision subject. A renamed or missing subject requires reconciliation. A changed status alone cannot establish remediation. The command exits 0 after generating a comparison or 2 on an input or execution error. Only consume output from a successful run. Files are replaced individually, so an interrupted run may leave different generations in the folder.
+
 ## Decision experiment
 
 **Can a window boundary hide a labeled case?** Six events occur in minutes 12 through 17. Fixed bins count three on each side of minute 15. A sliding window counts all six. At threshold five this recovers one of three positive cases, with zero false alerts in both runs. Six labeled cases cannot establish production accuracy.
@@ -21,14 +57,10 @@ Replay six labeled sign-in sequences against three thresholds. Count unique non-
 
 Run [experiment.py](experiment.py) to reproduce the table using only the included sample. The [contract tests](test_contract.py) compare its output with this page.
 
-## Try it offline
-
-Download or clone this repository. From the repository root, run the following with Python 3.11+ using only the standard library. The sample is fictional. No credentials or cloud account are needed.
+## Inspect a single run
 
 ```sh
-python run.py --check
 python experiment.py
-python -m unittest discover -v
 python run.py
 ```
 
@@ -48,11 +80,11 @@ Open `local/index.html` in a browser. Filter by outcome, search the evidence and
 
 ## Review boundaries
 
-Set window to fixed (default) or sliding. Sliding mode sorts each user and application pair, then counts events in the last 15 minutes, excluding the instant exactly 15 minutes earlier. Only the Python experiment uses sliding windows.
+Set window to fixed (default) or sliding. Sliding mode sorts each user and application pair, then counts events in the last 15 minutes, excluding the instant exactly 15 minutes earlier. Sliding windows run in Python. The KQL example uses fixed bins.
 
 Labels express a fictional analyst's review intent. A non-success is not proof of compromise. Minutes start at a UTC quarter hour. Python deduplicates event IDs before counting. The linked KQL assumes deduplicated input and uses threshold five. Other KQL examples have synthetic fixtures only. This is an offline replay, not a live Sentinel deployment.
 
-Pass a local JSON file as the first argument to substitute a snapshot. Keep private inputs outside Git. Output files are overwritten in `local/` unless you specify `--out DIR`. The SHA-256 identifies input bytes, without authenticating their origin. Treat exported HTML and JSON as sensitive whenever the source is sensitive. Only consume fresh results from a completed run.
+The input limit is 16 MiB per JSON file. Pass a local JSON file as the first argument to substitute a snapshot. Keep private inputs outside Git. Output files are overwritten in `local/` unless you specify `--out DIR`. The SHA-256 identifies input bytes, without authenticating their origin. Treat exported HTML and JSON as sensitive whenever the source is sensitive. Only consume fresh results from a completed run.
 
 `--require-clear` returns 1 if any decision needs review or a hold. Invalid input, a reference mismatch or an I/O error returns 2. A clear decision applies only to the named check. This repository ships no scheduled jobs.
 

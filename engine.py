@@ -9,6 +9,8 @@ def peak(events, window="fixed"):
     windows, seen, groups = Counter(), {}, defaultdict(list)
     for event in events:
         key = event["id"]
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError("Expected a stable event ID")
         if key in seen and seen[key] != event:
             raise ValueError("Conflicting event IDs")
         if key in seen:
@@ -38,6 +40,10 @@ def peak(events, window="fixed"):
 
 
 def evaluate(data):
+    if not isinstance(data["thresholds"], list) or not data["thresholds"]:
+        raise ValueError("Supply at least one threshold")
+    if len(set(data["thresholds"])) != len(data["thresholds"]):
+        raise ValueError("Thresholds must be unique")
     labels = {}
     options = {"window": data["window"]} if "window" in data else {}
     for case in data["cases"]:

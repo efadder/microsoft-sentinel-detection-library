@@ -7,11 +7,48 @@ import statistics
 import sys
 import time
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from engine import evaluate
 from report import render
 
 ROOT = Path(__file__).resolve().parent
 TITLE = "Detection Engineering Platform"
+
+
+MAX_BYTES = 16 * 1024 * 1024
+
+
+def read_input(path):
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES:
+        raise ValueError("Input exceeds 16 MiB. Reduce the scope without dropping related records")
+    return raw
+
+
+def write_reports(out, outputs, inputs):
+    """Stage all content first. Each replacement is atomic, the pair is not."""
+    if out.resolve() == (ROOT / "examples").resolve():
+        raise ValueError("Keep generated files outside the example folder")
+    targets = [out / name for name in outputs]
+    protected = {p.resolve() for p in inputs}
+    protected.update(p.resolve() for p in (ROOT / "examples").glob("*.json"))
+    for path in targets:
+        if path.is_symlink() or path.resolve() in protected or path.is_dir():
+            raise ValueError("Choose another output folder to preserve inputs and references")
+    out.mkdir(exist_ok=True, parents=True)
+    staged = {}
+    try:
+        for path, content in zip(targets, outputs.values(), strict=True):
+            with NamedTemporaryFile("w", encoding="utf8", dir=out, delete=False,
+                                    newline="\n") as temp:
+                staged[path] = Path(temp.name)
+                temp.write(content)
+        for path, temp in staged.items():
+            temp.replace(path)
+    finally:
+        for temp in staged.values():
+            temp.unlink(missing_ok=True)
 
 
 def parse_input(raw):
@@ -49,7 +86,7 @@ def run():
     parser.add_argument("--check", action="store_true",
                         help="Compare with both sample references without writing a report")
     args = parser.parse_args()
-    raw = args.input.read_bytes()
+    raw = read_input(args.input)
     data = parse_input(raw)
     rows = evaluate(data)
     if not rows:
@@ -68,10 +105,9 @@ def run():
         verify_sample(report)
         print(f"Verified {len(rows)} decisions and input digest")
     else:
-        args.out.mkdir(exist_ok=True, parents=True)
         output = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False)
-        (args.out / "result.json").write_text(output + "\n", encoding="utf8", newline="\n")
-        (args.out / "index.html").write_text(render(report), encoding="utf8")
+        write_reports(args.out, {"result.json": output + "\n", "index.html": render(report)},
+                      [args.input])
     for row in rows:
         print(row["status"].upper().ljust(9), row["subject"])
     if args.require_clear and any(row["status"] != "clear" for row in rows):
