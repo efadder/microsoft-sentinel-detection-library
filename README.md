@@ -1,5 +1,17 @@
 # Detection Engineering Platform
 
+## Behavioral analytics under drift
+
+**Three reviews per day. Which signals deserve a slot?** A legitimate application rollout cuts nearest-neighbor hits from 8 to 1 out of 12. A simpler median rule ties the model in both periods.
+
+[![Synthetic daily review comparison](behavior.svg)](BEHAVIOR.md)
+
+[Read the case study](BEHAVIOR.md) · [Audit every miss](QUEUE.md) · [Run the model](behavior.py) · [Guia PT-BR](GUIA.md)
+
+Run `python behavior.py` to reproduce the numbers, then `python behavior.py --budget 6` to test the cost of doubling capacity.
+
+## Sign-in windows
+
 **What does a quieter alert queue cost in missed cases?**
 
 ![Sample outcomes](preview.svg)

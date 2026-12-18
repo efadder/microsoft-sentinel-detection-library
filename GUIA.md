@@ -62,3 +62,11 @@ Registre a revisão do código, o escopo, os dois hashes de entrada, a decisão,
 - Para estudar um cenário isolado, rode `python run.py` e abra `local/index.html`. A opção `--require-clear` devolve 1 quando pelo menos uma decisão exige análise ou bloqueio. Essa regra inclui todas as alternativas do exemplo.
 
 Os arquivos gerados podem conter informações do cenário. Trabalhe com dados fictícios ou devidamente autorizados e minimizados. Mantenha entradas e saídas privadas fora do controle de versão.
+
+## Como uma implantação legítima muda a fila de investigação
+
+Rode `python behavior.py` e compare as linhas de volume, mediana e vizinhos em cada período. Na [fila diária](QUEUE.md), procure D19-U23. Mesmo com 16 falhas, o caso ficou fora das três vagas do modelo porque três usuários legítimos começaram a acessar mais aplicativos. Na fase anterior, o modelo e a mediana encontravam oito dos doze casos. Durante a implantação, cada um encontrou apenas um.
+
+Com `python behavior.py --budget 6`, o modelo recupera só mais um caso nesse segundo período. São doze revisões adicionais. Quanto tempo sua equipe gastaria para recuperar esse caso? Compare o custo com manter a regra de contagem, que encontrou seis casos com três vagas diárias. Os dados são simulados. Não use a classificação para bloquear contas.
+
+Use `python behavior.py --audit` para consultar os dias de referência e `python -m unittest test_behavior -v` para conferir o gráfico, o isolamento temporal e a independência da fila em relação aos rótulos. [Método e limitações](BEHAVIOR.md).

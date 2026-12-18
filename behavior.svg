@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="342" viewBox="0 0 1000 342" role="img">
+<title>Flagged test cases that made the daily review queue</title>
+<desc>Each square is one of twelve synthetic positives per period. Filled squares are hits.</desc>
+<rect width="1000" height="342" rx="18" fill="#0d1b30"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f5f8ff">
+<text x="34" y="39" font-size="16" fill="#79decb" font-weight="700">DETECTION ENGINEERING    /    UEBA</text>
+<text x="724" y="39" font-size="15" fill="#acbfd6" font-weight="400">SYNTHETIC   •   3 REVIEWS / DAY</text>
+<text x="34" y="85" font-size="32" fill="#f5f8ff" font-weight="700">Which cases reach the analyst?</text>
+<text x="258" y="131" font-size="19" fill="#6ee5cc" font-weight="700">Before rollout</text>
+<text x="34" y="172" font-size="20" fill="#f5f8ff" font-weight="400">Failure count</text>
+<rect x="258" y="155" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="279" y="155" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="300" y="155" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="321" y="155" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="342" y="155" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="363" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="384" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="405" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="426" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="447" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="468" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="489" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<text x="522" y="172" font-size="20" fill="#f5f8ff" font-weight="700">5/12</text>
+<text x="34" y="219" font-size="20" fill="#f5f8ff" font-weight="400">Median deviation</text>
+<rect x="258" y="202" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="279" y="202" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="300" y="202" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="321" y="202" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="342" y="202" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="363" y="202" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="384" y="202" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="405" y="202" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="426" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="447" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="468" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="489" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<text x="522" y="219" font-size="20" fill="#f5f8ff" font-weight="700">8/12</text>
+<text x="34" y="266" font-size="20" fill="#f5f8ff" font-weight="400">3rd neighbor</text>
+<rect x="258" y="249" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="279" y="249" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="300" y="249" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="321" y="249" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="342" y="249" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="363" y="249" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="384" y="249" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="405" y="249" width="17" height="19" rx="3" fill="#6ee5cc"/>
+<rect x="426" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="447" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="468" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="489" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<text x="522" y="266" font-size="20" fill="#f5f8ff" font-weight="700">8/12</text>
+<text x="622" y="131" font-size="19" fill="#ffb46a" font-weight="700">During rollout</text>
+<rect x="622" y="155" width="17" height="19" rx="3" fill="#ffb46a"/>
+<rect x="643" y="155" width="17" height="19" rx="3" fill="#ffb46a"/>
+<rect x="664" y="155" width="17" height="19" rx="3" fill="#ffb46a"/>
+<rect x="685" y="155" width="17" height="19" rx="3" fill="#ffb46a"/>
+<rect x="706" y="155" width="17" height="19" rx="3" fill="#ffb46a"/>
+<rect x="727" y="155" width="17" height="19" rx="3" fill="#ffb46a"/>
+<rect x="748" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="769" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="790" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="811" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="832" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="853" y="155" width="17" height="19" rx="3" fill="#31445e"/>
+<text x="886" y="172" font-size="20" fill="#f5f8ff" font-weight="700">6/12</text>
+<rect x="622" y="202" width="17" height="19" rx="3" fill="#ffb46a"/>
+<rect x="643" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="664" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="685" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="706" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="727" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="748" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="769" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="790" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="811" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="832" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="853" y="202" width="17" height="19" rx="3" fill="#31445e"/>
+<text x="886" y="219" font-size="20" fill="#f5f8ff" font-weight="700">1/12</text>
+<rect x="622" y="249" width="17" height="19" rx="3" fill="#ffb46a"/>
+<rect x="643" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="664" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="685" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="706" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="727" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="748" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="769" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="790" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="811" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="832" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<rect x="853" y="249" width="17" height="19" rx="3" fill="#31445e"/>
+<text x="886" y="266" font-size="20" fill="#f5f8ff" font-weight="700">1/12</text>
+<text x="34" y="317" font-size="18" fill="#b9cce1" font-weight="400">Filled squares count hits among 12 labeled cases in each four-day period.</text>
+</g></svg>
